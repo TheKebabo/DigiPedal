@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Multi-FX Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects-chain.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>DigiPedal Control Panel</h1>
+        
+        <div class="grid">
+            <div id="song-select-card" class="card">
+                <h3>Select song</h3>
+                <select id="song-select">
+                </select>
+            </div>
+
+            <div id="subpreset-select-card" class="card">
+                <h3>Select preset</h3>
+                <select id="preset-select">
+                </select>
+            </div>
+            
+            <div id="effects-chain-card" class="card">
+                <h3>Effects chain</h3>
+                <p id="effects-input-text">INPUT</p>
+                <div id="effects-chain">
+                    <div class="fx-block" data-id="distortion">
+                        <div class="drag-handle">☰</div>
+                        <div class="fx-name">Distortion</div>
+                    </div>
+                    <div class="fx-block" data-id="delay">
+                        <div class="drag-handle">☰</div>
+                        <div class="fx-name">Delay</div>
+                    </div>
+                    <div class="fx-block" data-id="chorus">
+                        <div class="drag-handle">☰</div>
+                        <div class="fx-name">Chorus</div>
+                    </div>
+                </div>
+                <p id="effects-output-text">OUTPUT</p>
+            </div>
+        
+            <div id="parameters-card" class="card">
+                <h3>Parameters</h3>
+                
+                <div class="control-group">
+                    <label for="param1">Gain / Mix</label>
+                    <input type="range" id="param1" min="0" max="1" step="0.01" value="0.5">
+                    <span id="param1-val">0.50</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="param2">Time / Tone</label>
+                    <input type="range" id="param2" min="0" max="1" step="0.01" value="0.5">
+                    <span id="param2-val">0.50</span>
+                </div>
+            </div>
+        </div>
+
+        <button id="save-btn" class="btn">Save Preset to Flash</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

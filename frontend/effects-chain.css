@@ -1,0 +1,154 @@
+#effects-chain-card {
+    grid-column: span 5;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the text + pedals group vertically together */
+    align-items: center;     /* Centers everything horizontally */
+    height: 100%;            /* Fills the card row height smoothly */
+    box-sizing: border-box;
+}
+
+
+#effects-chain {
+    display: flex;
+    flex-direction: column; /* Stacks vertically on tiny screens, or change to row for desktop */
+    align-items: center; /* Centers the blocks and arrows */
+    gap: 20px;
+    
+    height: auto;
+    min-height: 100px;        /* Or whatever fixed height matches your layout design */
+    margin: 0;
+}
+
+.fx-block {
+    background: #1e1e1e;
+    border: 2px solid #333;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    padding: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    transition: border-color 0.15s ease-in-out;
+}
+
+/* If the container is sorting, instantly kill transitions on all children */
+#effects-chain.sortable-drag .fx-block,
+#effects-chain .sortable-chosen,
+#effects-chain .sortable-ghost {
+    transition: none !important;
+}
+
+/* Default arrows */
+#effects-chain .fx-block::after, #effects-chain-card .fx-block:first-of-type::before {
+    content: "↓";            
+    position: absolute;
+    bottom: -25px;           
+    left: 50%;               
+    transform: translateX(-50%);
+    color: #39ff14;          /* Neon Green */
+    font-size: 1.4rem;
+    font-weight: bold;
+    pointer-events: none;    
+}
+
+/* Input arrow */
+#effects-chain-card .fx-block:first-of-type::before {
+    content: "↓";            
+    position: absolute;
+    top: -28px;
+    bottom: auto;            /* ── CRITICAL: Clears out the inherited bottom rule ── */
+    left: 50%;               
+    transform: translateX(-50%);
+    color: #888;             /* Subtle Gray */
+    font-size: 1.4rem;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+#effects-chain .fx-block:first-of-type {
+    margin-top: 25px;
+}
+
+/* Output arrow */
+#effects-chain .fx-block:last-of-type::after {
+    bottom: -25px;           
+    color: #888;             /* Subtle Gray */
+}
+
+#effects-chain .fx-block:last-of-type {
+    margin-bottom: 25px;     
+}
+
+
+/* Effects INPUT/OUTPUT text */
+#effects-chain-card #effects-input-text, #effects-chain-card #effects-output-text {  
+    margin-bottom: 25px;
+    margin-top: 25px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+#effects-chain .fx-block:first-of-type { margin-top: 0; }
+#effects-chain .fx-block:last-of-type { margin-bottom: 0; }
+
+/* Hover */
+#effects-chain:not(.sortable-drag) .fx-block:hover {
+    border-color: rgba(57, 255, 20, 0.4); 
+    cursor: pointer; /* Changes cursor to a pointer finger indicating it is clickable */
+}
+
+/* Make sure the drag handle still shows the grab hand icon when hovering over it */
+#effects-chain .drag-handle:hover {
+    cursor: grab;
+}
+
+/* When JavaScript adds the .selected class, it locks onto this style permanently */
+#effects-chain .fx-block.selected {
+    border-color: #39ff14 !important; 
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.4); 
+    background: #252525; 
+}
+
+
+.drag-handle {
+    position: absolute; /* Pin to the left */
+    left: 15px;              /* Adjust this to match your card's padding */
+    top: 50%;
+    transform: translateY(-50%); /* Keeps it perfectly centered vertically */
+
+    margin-right: 15px;
+    color: #666;
+    cursor: grab;
+    font-size: 1.2rem;
+    z-index: 2;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.fx-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    text-align: center;
+
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* Styling for the empty slot placeholder while dragging */
+.fx-ghost {
+    opacity: 0.3;
+    border: 2px dashed #39ff14 !important; /* Neon green dashed border */
+    background: #111111 !important;
+}
